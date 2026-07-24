@@ -163,14 +163,33 @@ private:
                                                      health.magic_exposures[index].sell_lot);
      }
 
+   static int ComponentPriority(const ENUM_NOAT_EXPOSURE_COMPONENT component)
+     {
+      switch(component)
+        {
+         case NOAT_EXPOSURE_COMPONENT_IMBALANCE:      return 500;
+         case NOAT_EXPOSURE_COMPONENT_CONCENTRATION:  return 400;
+         case NOAT_EXPOSURE_COMPONENT_NET_LOT:        return 300;
+         case NOAT_EXPOSURE_COMPONENT_GROSS_LOT:      return 200;
+         case NOAT_EXPOSURE_COMPONENT_POSITION_COUNT: return 100;
+         default:                                      return 0;
+        }
+     }
+
    static void ConsiderWeakest(const ENUM_NOAT_EXPOSURE_STAGE stage,const double score,
                                const ENUM_NOAT_EXPOSURE_COMPONENT component,
                                ENUM_NOAT_EXPOSURE_STAGE &weakest_stage,double &weakest_score,
                                ENUM_NOAT_EXPOSURE_COMPONENT &weakest_component)
      {
       if(stage==NOAT_EXPOSURE_STAGE_LOW) return;
-      if((int)stage>(int)weakest_stage ||
-         ((int)stage==(int)weakest_stage && score<weakest_score-0.000001))
+
+      const bool worse_stage=((int)stage>(int)weakest_stage);
+      const bool same_stage=((int)stage==(int)weakest_stage);
+      const bool higher_priority=(ComponentPriority(component)>ComponentPriority(weakest_component));
+      const bool same_priority=(ComponentPriority(component)==ComponentPriority(weakest_component));
+      const bool lower_score=(score<weakest_score-0.000001);
+
+      if(worse_stage || (same_stage && (higher_priority || (same_priority && lower_score))))
         {
          weakest_stage=stage;
          weakest_score=score;

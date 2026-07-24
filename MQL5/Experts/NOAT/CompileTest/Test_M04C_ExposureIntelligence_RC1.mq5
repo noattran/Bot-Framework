@@ -1,10 +1,11 @@
 #property strict
 #property version "1.601"
 
-#include <NOAT/Intelligence/Exposure/NOAT_ExposureIntelligenceEngine.mqh>
+#include "../../../Include/NOAT/Intelligence/Exposure/NOAT_ExposureIntelligenceEngine.mqh"
 
 CNOAT_ExposureIntelligenceEngine g_engine;
 NOAT_ExposurePolicy g_policy;
+NOAT_ExposureHealth g_health;
 int g_pass=0;
 int g_fail=0;
 
@@ -24,28 +25,23 @@ void AssertCase(const string name,NOAT_ExposureSnapshot &snapshot,
                 const ENUM_NOAT_EXPOSURE_STAGE expected_stage,
                 const ENUM_NOAT_EXPOSURE_COMPONENT expected_weakest)
   {
-   NOAT_ExposureHealth health;
-   const bool evaluated=g_engine.Evaluate(snapshot,g_policy,health);
-   const bool passed=(evaluated && health.valid && health.final_stage==expected_stage &&
-                      health.weakest_component==expected_weakest);
+   g_health.Reset();
+
+   bool evaluated=g_engine.Evaluate(snapshot,g_policy,g_health);
+   bool passed=(evaluated &&
+                g_health.valid &&
+                g_health.final_stage==expected_stage &&
+                g_health.weakest_component==expected_weakest);
+
    if(passed)
      {
       g_pass++;
-      PrintFormat("[M04C-RC1][TC][PASS] %s score=%.2f stage=%s weakest=%s gross=%.2f net=%.2f imbalance=%.2f concentration=%.2f positions=%d",
-                  name,health.overall_score,NOAT_ExposureStageToString(health.final_stage),
-                  NOAT_ExposureComponentToString(health.weakest_component),health.gross_lot,
-                  health.net_lot,health.imbalance_ratio_pct,health.concentration_ratio_pct,
-                  health.total_positions);
+      Print("[M04C-RC1][TC][PASS] ",name);
      }
    else
      {
       g_fail++;
-      PrintFormat("[M04C-RC1][TC][FAIL] %s expected_stage=%s actual_stage=%s expected_weakest=%s actual_weakest=%s score=%.2f reason=%s",
-                  name,NOAT_ExposureStageToString(expected_stage),
-                  NOAT_ExposureStageToString(health.final_stage),
-                  NOAT_ExposureComponentToString(expected_weakest),
-                  NOAT_ExposureComponentToString(health.weakest_component),
-                  health.overall_score,health.reason);
+      Print("[M04C-RC1][TC][FAIL] ",name);
      }
   }
 

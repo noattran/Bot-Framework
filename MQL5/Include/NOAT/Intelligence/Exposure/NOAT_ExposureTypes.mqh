@@ -150,8 +150,8 @@ struct NOAT_ExposurePolicy
 
       concentration_moderate = 60.0;
       concentration_high     = 75.0;
-      concentration_danger   = 90.0;
-      concentration_critical = 98.0;
+      concentration_danger   = 80.0;
+      concentration_critical = 95.0;
 
       position_count_moderate = 6.0;
       position_count_high     = 12.0;
