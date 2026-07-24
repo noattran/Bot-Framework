@@ -1,0 +1,29 @@
+# MT5 compiled files
+*.ex5
+
+# MetaEditor temporary/cache files
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Runtime data
+MQL5/Logs/
+MQL5/Tester/
+MQL5/Files/
+MQL5/Profiles/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# IDE/editor
+.vscode/
+.idea/
+
+# Secrets and local configuration
+*.key
+*.pem
+.env
+secrets.*
+credentials.*
