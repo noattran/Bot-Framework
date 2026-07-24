@@ -14,3 +14,8 @@
 - Split long `PrintFormat` calls in the RC2 compile test into MQL5-safe smaller calls.
 - Kept Exposure Engine API and classification logic unchanged.
 - RC2 test scenarios remain isolated for imbalance and concentration.
+## M04D Stress Intelligence RC1 compile fix
+- Renamed the local/parameter identifier `input` to `stress_input` in M04D Engine and CompileTest.
+- Reason: `input` is a reserved MQL5 keyword and caused parser failure with cascading undeclared-identifier errors.
+- No scoring thresholds, stage logic, recommendation logic, or test expectations changed.
+
