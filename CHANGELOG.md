@@ -1,15 +1,16 @@
-# M04C Exposure Intelligence RC1
+# M04C Exposure Intelligence RC2
 
-## Added
-- Standalone immutable exposure snapshot model.
-- Account-wide BUY/SELL, gross/net lot, floating PNL and position aggregation.
-- Per-symbol and per-MagicNumber exposure aggregation.
-- Directional imbalance and symbol concentration ratios.
-- Configurable five-stage exposure policy: LOW / MODERATE / HIGH / DANGER / CRITICAL.
-- Overall exposure score separated from final stage.
-- Deterministic weakest-component classification.
-- Seven synthetic compile/runtime test cases.
+## Fixed
+- Corrected contradictory TC04/TC05 fixtures: directional imbalance and symbol concentration are now isolated independently.
+- Concentration thresholds changed to LOW <60, MODERATE <75, HIGH <80, DANGER <95, CRITICAL >=95.
+- Weakest-component selection now uses worst stage, then explicit exposure business priority, then score only for equal priority.
 
-## Gate
-- MetaEditor: 0 errors, 0 warnings.
-- Runtime: `[M04C-RC1][FINAL][PASS] pass=7 fail=0`.
+## Test target
+- 0 errors
+- 0 warnings
+- [M04C-RC2][FINAL][PASS] pass=7 fail=0
+
+## M04C RC2 compile fix
+- Split long `PrintFormat` calls in the RC2 compile test into MQL5-safe smaller calls.
+- Kept Exposure Engine API and classification logic unchanged.
+- RC2 test scenarios remain isolated for imbalance and concentration.
