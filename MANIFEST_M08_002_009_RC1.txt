@@ -1,0 +1,13 @@
+NOAT Framework
+Product Version: 1.00
+Commit: M08-002-009 RC1
+Module: Dashboard / ValueWidget
+
+FILES
+MQL5/Include/NOAT/Presentation/Dashboard/Widgets/NOAT_ValueWidget.mqh
+MQL5/Experts/NOAT/CompileTest/Test_M08_002_009_ValueWidget_RC1.mq5
+MQL5/Experts/NOAT/Sandbox/NOAT_ValueWidgetSandbox_RC1.mq5
+Docs/README_ValueWidget.md
+Docs/CHANGELOG.md
+Docs/KNOWN_ISSUES.md
+README_APPLY.txt

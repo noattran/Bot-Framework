@@ -1,0 +1,10 @@
+NOAT Framework M05-002 Strategy Sandbox
+
+ADDED
+MQL5/Include/NOAT/Strategy/Demo/NOAT_DemoStrategy.mqh
+MQL5/Experts/NOAT/Sandbox/NOAT_StrategySandbox.mq5
+Docs/README_M05_002.md
+
+UPDATED
+MQL5/Experts/NOAT/CompileTest/Test_M05_StrategyRuntime_RC1.mq5
+CHANGELOG.md

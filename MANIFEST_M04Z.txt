@@ -1,0 +1,25 @@
+NOAT M04Z Architecture v1.0
+Generated: 2026-07-24T04:07:57
+
+BASELINE
+- Documentation-only add-on
+- Does not modify frozen M01-M04X source files
+
+ADDED
+- docs/architecture/README.md
+- 5 Volume documents
+- RFC-000 through RFC-013
+
+MODIFIED
+- NONE
+
+DELETED
+- NONE
+
+INSTALL
+- Copy docs/architecture into repository root.
+- Review normative rules.
+- Commit and tag only after approval.
+
+ROLLBACK
+- Delete docs/architecture.
