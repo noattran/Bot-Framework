@@ -1,0 +1,4 @@
+M07-001 RC3 changed files:
+MQL5/Include/NOAT/Infrastructure/Telemetry/NOAT_TelemetryManager.mqh
+Docs/README_M07_001_RC3.md
+CHANGELOG.md
